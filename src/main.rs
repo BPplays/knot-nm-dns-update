@@ -14,7 +14,7 @@ use hyper_util::{
 use hyperlocal::{UnixClientExt, Uri};
 
 use sha3::{Digest, Sha3_256, Sha3_512};
-use base64::{engine::general_purpose::URL_SAFE_NO_PAD, Engine};
+use base64::{engine::general_purpose::URL_SAFE, Engine};
 
 use clap::Parser;
 
@@ -615,7 +615,7 @@ fn default_hash(b: impl AsRef<[u8]>) -> impl AsRef<[u8]> {
 
 fn default_hash_base64(b: impl AsRef<[u8]>) -> String {
 	let hash = default_hash(b);
-	let encoded = URL_SAFE_NO_PAD.encode(hash);
+	let encoded = URL_SAFE.encode(hash);
 	return encoded
 }
 
@@ -625,7 +625,7 @@ fn get_known_path(path: impl AsRef<Path>, cfg: &Config) -> PathBuf {
 	hasher.update(path.as_os_str().as_encoded_bytes());
 
 	let hash = hasher.finalize();
-	let encoded = URL_SAFE_NO_PAD.encode(hash);
+	let encoded = URL_SAFE.encode(hash);
 	let known_path = cfg.run_dir.join("known").join(encoded);
 	return known_path
 }
